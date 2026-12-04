@@ -3,7 +3,7 @@
   "info": {
     "title": "Mealie",
     "description": "\nMealie is a web application for managing your recipes, meal plans, and shopping lists. This is the Restful\nAPI interactive documentation that can be used to explore the API. If you're justing getting started with\nthe API and want to get started quickly, you can use the\n[API Usage | Mealie Docs](https://docs.mealie.io/documentation/getting-started/api-usage/)\nas a reference for how to get started.\n\n\nIf you have any questions or comments about mealie, please use the discord server to talk to the developers or other\ncommunity members. If you'd like to file an issue, please use the\n[GitHub Issue Tracker | Mealie](https://github.com/mealie-recipes/mealie/issues/new/choose)\n\n\n## Helpful Links\n- [Home Page](https://mealie.io)\n- [Documentation](https://docs.mealie.io)\n- [Discord](https://discord.gg/QuStdQGSGK)\n- [Demo](https://demo.mealie.io)\n",
-    "version": "v3.31.0"
+    "version": "v3.32.0"
   },
   "paths": {
     "/api/app/about": {
@@ -6734,6 +6734,68 @@
         }
       }
     },
+    "/api/households/mealplans/reorder": {
+      "put": {
+        "tags": [
+          "Households: Meal Plans",
+          "Households: Meal Plans"
+        ],
+        "summary": "Reorder",
+        "operationId": "reorder_api_households_mealplans_reorder_put",
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PlanEntryReorderUpdate"
+                },
+                "title": "Days"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/households/mealplans/{item_id}": {
       "get": {
         "tags": [
@@ -9817,7 +9879,7 @@
           "Recipe: CRUD"
         ],
         "summary": "Create Recipe With Ai",
-        "description": "Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,\nusing AI. Optionally specify a language for it to translate the recipe to.",
+        "description": "Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and\nuploaded documents (PDF, Word, ODT, Markdown, plain text, RTF, or HTML), using AI.\nOptionally specify a language for it to translate the recipe to.",
         "operationId": "create_recipe_with_ai_api_recipes_create_ai_post",
         "security": [
           {
@@ -9882,7 +9944,7 @@
           "Recipe: CRUD"
         ],
         "summary": "Create Recipe With Ai Stream",
-        "description": "Create a recipe from any combination of content (HTML, JSON, or text), images, and a URL,\nusing AI, streaming progress via SSE",
+        "description": "Create a recipe from any combination of content (HTML, JSON, or text), images, a URL, and\nuploaded documents, using AI, streaming progress via SSE",
         "operationId": "create_recipe_with_ai_stream_api_recipes_create_ai_stream_post",
         "security": [
           {
@@ -19784,6 +19846,241 @@
         }
       }
     },
+    "/api/explore/groups/{group_slug}/labels": {
+      "get": {
+        "tags": [
+          "Explore: Labels"
+        ],
+        "summary": "Get All",
+        "operationId": "get_all_api_explore_groups__group_slug__labels_get",
+        "parameters": [
+          {
+            "name": "group_slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Group Slug"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "orderBy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Orderby"
+            }
+          },
+          {
+            "name": "orderByNullPosition",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/OrderByNullPosition"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Orderbynullposition"
+            }
+          },
+          {
+            "name": "orderDirection",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/OrderDirection",
+              "default": "desc"
+            }
+          },
+          {
+            "name": "queryFilter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Queryfilter"
+            }
+          },
+          {
+            "name": "paginationSeed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Paginationseed"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "perPage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "title": "Perpage"
+            }
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginationBase_MultiPurposeLabelSummary_"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/explore/groups/{group_slug}/labels/{item_id}": {
+      "get": {
+        "tags": [
+          "Explore: Labels"
+        ],
+        "summary": "Get One",
+        "operationId": "get_one_api_explore_groups__group_slug__labels__item_id__get",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Item Id"
+            }
+          },
+          {
+            "name": "group_slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Group Slug"
+            }
+          },
+          {
+            "name": "accept-language",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Accept-Language"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MultiPurposeLabelOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/explore/groups/{group_slug}/organizers/categories": {
       "get": {
         "tags": [
@@ -21920,6 +22217,11 @@
             ],
             "title": "Imageproviderid"
           },
+          "enrichNonAiImports": {
+            "type": "boolean",
+            "title": "Enrichnonaiimports",
+            "default": false
+          },
           "providers": {
             "items": {
               "$ref": "#/components/schemas/AIProviderSummary"
@@ -21941,6 +22243,11 @@
             "type": "boolean",
             "title": "Imageproviderenabled",
             "readOnly": true
+          },
+          "enrichNonAiImportsEnabled": {
+            "type": "boolean",
+            "title": "Enrichnonaiimportsenabled",
+            "readOnly": true
           }
         },
         "type": "object",
@@ -21948,10 +22255,12 @@
           "defaultProviderId",
           "audioProviderId",
           "imageProviderId",
+          "enrichNonAiImports",
           "providers",
           "aiEnabled",
           "audioProviderEnabled",
-          "imageProviderEnabled"
+          "imageProviderEnabled",
+          "enrichNonAiImportsEnabled"
         ],
         "title": "AIProviderSettingsOut"
       },
@@ -21992,6 +22301,11 @@
               }
             ],
             "title": "Imageproviderid"
+          },
+          "enrichNonAiImports": {
+            "type": "boolean",
+            "title": "Enrichnonaiimports",
+            "default": false
           }
         },
         "type": "object",
@@ -22689,6 +23003,14 @@
             },
             "type": "array",
             "title": "Images"
+          },
+          "documents": {
+            "items": {
+              "type": "string",
+              "contentMediaType": "application/octet-stream"
+            },
+            "type": "array",
+            "title": "Documents"
           }
         },
         "type": "object",
@@ -22741,6 +23063,14 @@
             },
             "type": "array",
             "title": "Images"
+          },
+          "documents": {
+            "items": {
+              "type": "string",
+              "contentMediaType": "application/octet-stream"
+            },
+            "type": "array",
+            "title": "Documents"
           }
         },
         "type": "object",
@@ -27487,6 +27817,70 @@
         ],
         "title": "PaginationBase[IngredientFoodOut]"
       },
+      "PaginationBase_MultiPurposeLabelSummary_": {
+        "properties": {
+          "page": {
+            "type": "integer",
+            "title": "Page",
+            "default": 1
+          },
+          "per_page": {
+            "type": "integer",
+            "title": "Per Page",
+            "default": 10
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "default": 0
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages",
+            "default": 0
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/MultiPurposeLabelSummary-Output"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous"
+          }
+        },
+        "type": "object",
+        "required": [
+          "page",
+          "per_page",
+          "total",
+          "total_pages",
+          "items",
+          "next",
+          "previous"
+        ],
+        "title": "PaginationBase[MultiPurposeLabelSummary]"
+      },
       "PaginationBase_RecipeSummary_": {
         "properties": {
           "page": {
@@ -27975,6 +28369,11 @@
             "format": "uuid",
             "title": "Householdid"
           },
+          "position": {
+            "type": "integer",
+            "title": "Position",
+            "default": 0
+          },
           "recipe": {
             "anyOf": [
               {
@@ -28011,6 +28410,7 @@
           "groupId",
           "userId",
           "householdId",
+          "position",
           "recipe",
           "updatedAt"
         ],
@@ -28079,6 +28479,40 @@
           "previous"
         ],
         "title": "PlanEntryPagination"
+      },
+      "PlanEntryReorderUpdate": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "endDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enddate"
+          },
+          "entryIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Entryids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "entryIds"
+        ],
+        "title": "PlanEntryReorderUpdate"
       },
       "PlanEntryType": {
         "type": "string",

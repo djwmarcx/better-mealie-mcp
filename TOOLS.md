@@ -1,6 +1,6 @@
 # Better Mealie MCP — Tool Reference
 
-**285 tools**, auto-generated from Mealie's OpenAPI spec. Every endpoint included, none excluded.
+**288 tools**, auto-generated from Mealie's OpenAPI spec. Every endpoint included, none excluded.
 
 ## `admin` (41)
 
@@ -80,13 +80,14 @@
 | `list_comments` | GET | `/api/comments` |
 | `update_comments_by_item` | PUT | `/api/comments/{item_id}` |
 
-## `explore` (15)
+## `explore` (17)
 
 | tool | method | path |
 |------|--------|------|
 | `get_explore_groups_by_group_slug_cookbooks_by_item` | GET | `/api/explore/groups/{group_slug}/cookbooks/{item_id}` |
 | `get_explore_groups_by_group_slug_foods_by_item` | GET | `/api/explore/groups/{group_slug}/foods/{item_id}` |
 | `get_explore_groups_by_group_slug_households_by_household` | GET | `/api/explore/groups/{group_slug}/households/{household_slug}` |
+| `get_explore_groups_by_group_slug_labels_by_item` | GET | `/api/explore/groups/{group_slug}/labels/{item_id}` |
 | `get_explore_groups_by_group_slug_organizers_categories_b` | GET | `/api/explore/groups/{group_slug}/organizers/categories/{item_id}` |
 | `get_explore_groups_by_group_slug_organizers_tags_by_item` | GET | `/api/explore/groups/{group_slug}/organizers/tags/{item_id}` |
 | `get_explore_groups_by_group_slug_organizers_tools_by_ite` | GET | `/api/explore/groups/{group_slug}/organizers/tools/{item_id}` |
@@ -94,6 +95,7 @@
 | `list_explore_groups_by_group_slug_cookbooks` | GET | `/api/explore/groups/{group_slug}/cookbooks` |
 | `list_explore_groups_by_group_slug_foods` | GET | `/api/explore/groups/{group_slug}/foods` |
 | `list_explore_groups_by_group_slug_households` | GET | `/api/explore/groups/{group_slug}/households` |
+| `list_explore_groups_by_group_slug_labels` | GET | `/api/explore/groups/{group_slug}/labels` |
 | `list_explore_groups_by_group_slug_organizers_categories` | GET | `/api/explore/groups/{group_slug}/organizers/categories` |
 | `list_explore_groups_by_group_slug_organizers_tags` | GET | `/api/explore/groups/{group_slug}/organizers/tags` |
 | `list_explore_groups_by_group_slug_organizers_tools` | GET | `/api/explore/groups/{group_slug}/organizers/tools` |
@@ -149,7 +151,7 @@
 | `update_groups_labels_by_item` | PUT | `/api/groups/labels/{item_id}` |
 | `update_groups_preferences` | PUT | `/api/groups/preferences` |
 
-## `households` (69)
+## `households` (70)
 
 | tool | method | path |
 |------|--------|------|
@@ -213,6 +215,7 @@
 | `update_households_cookbooks_by_item` | PUT | `/api/households/cookbooks/{item_id}` |
 | `update_households_events_notifications_by_item` | PUT | `/api/households/events/notifications/{item_id}` |
 | `update_households_mealplans_by_item` | PUT | `/api/households/mealplans/{item_id}` |
+| `update_households_mealplans_reorder` | PUT | `/api/households/mealplans/reorder` |
 | `update_households_mealplans_rules_by_item` | PUT | `/api/households/mealplans/rules/{item_id}` |
 | `update_households_permissions` | PUT | `/api/households/permissions` |
 | `update_households_preferences` | PUT | `/api/households/preferences` |
